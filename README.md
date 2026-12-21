@@ -1,1 +1,0 @@
-# KhmerDrama-Translator-AI
