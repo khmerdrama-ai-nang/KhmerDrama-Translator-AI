@@ -1,1 +1,144 @@
-index.htmlindex.html
+
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KhmerDrama AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#080817;color:white;
+font-family:Arial,sans-serif;padding:15px;
+}
+header{text-align:center;padding:15px;color:#20f5d0}
+header h2{margin:5px;font-size:25px}
+header p{color:#aaa;font-size:13px}
+.app{
+max-width:460px;margin:auto;padding:15px;
+border:1px solid #284d66;border-radius:24px;
+background:#101326;box-shadow:0 0 22px #087dba55;
+}
+.tools{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+button{
+border:1px solid #267f9b;border-radius:12px;
+background:#17213c;color:white;padding:12px;
+font-size:14px;cursor:pointer;
+}
+button:active{background:#087e9c}
+.green{background:#087e58}
+.preview{
+margin-top:15px;aspect-ratio:9/16;
+border:2px solid #08d9f5;border-radius:20px;
+background:#090b20;display:flex;
+align-items:center;justify-content:center;
+position:relative;overflow:hidden;
+}
+video{width:100%;height:100%;object-fit:contain}
+#sub{
+position:absolute;bottom:12%;left:4%;width:92%;
+text-align:center;color:#ffe64d;
+font-size:23px;font-weight:bold;
+text-shadow:2px 2px 3px black;
+pointer-events:none;
+}
+.panel{margin-top:17px}
+label{display:block;margin:12px 0 6px;color:#6cebdc}
+input,select,textarea{
+width:100%;padding:12px;border-radius:10px;
+background:#080e22;color:white;
+border:1px solid #24617b;font-size:15px;
+}
+textarea{min-height:75px}
+.controls{display:flex;gap:8px;margin-top:12px}
+.controls button{flex:1}
+footer{
+display:flex;justify-content:space-around;
+margin-top:22px;padding:15px 5px;
+background:#20283b;border-radius:30px;
+color:#36e7d0;
+}
+.small{font-size:12px;color:#aaa;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<h2>🎬 KhmerDrama AI</h2>
+<p>Video Translator • Khmer Subtitle • AI Studio</p>
+</header>
+<div class="app">
+<div class="tools">
+<button onclick="chooseVideo()">📁 Video</button>
+<button onclick="blurMode()">🟣 Blur</button>
+<button onclick="textMode()">✏️ Text</button>
+<button class="green" onclick="subMode()">🟢 Sub</button>
+<button onclick="mediaMode()">🔵 Med</button>
+<button class="green" onclick="saveMode()">💾 Sav</button>
+</div>
+<div class="preview">
+<div id="welcome">9:16 Video Preview<br><br>
+<span style="color:#22d9e8">ជ្រើសរើសវីដេអូរបស់អ្នក</span>
+</div>
+<video id="video" controls playsinline hidden></video>
+<div id="sub"></div>
+</div>
+<div class="panel">
+<label>📂 ជ្រើសរើសវីដេអូ</label>
+<input type="file" id="file" accept="video/*" onchange="loadVideo(event)">
+<label>📝 បញ្ចូល Subtitle ភាសាខ្មែរ</label>
+<textarea id="subtitle" placeholder="សរសេរអក្សរខ្មែរនៅទីនេះ..." oninput="updateSub()"></textarea>
+<label>🎨 ពណ៌អក្សរ</label>
+<select id="color" onchange="updateColor()">
+<option value="#ffe64d">លឿង</option>
+<option value="#ffffff">ស</option>
+<option value="#00ffae">បៃតង</option>
+<option value="#00d9ff">ខៀវ</option>
+</select>
+<label>🔠 ទំហំអក្សរ</label>
+<input type="range" min="14" max="38" value="23" oninput="document.getElementById('sub').style.fontSize=this.value+'px'">
+<div class="controls">
+<button onclick="document.getElementById('video').play()">▶ Play</button>
+<button onclick="document.getElementById('video').pause()">⏸ Pause</button>
+<button onclick="document.getElementById('video').currentTime=0">↺ Reset</button>
+</div>
+<p class="small" id="status">សូមជ្រើសរើសវីដេអូដើម្បីចាប់ផ្ដើម</p>
+</div>
+</div>
+<footer>
+<span>🏠 Home</span>
+<span>🎬 Dubbed</span>
+<span>▤ Subtitle</span>
+<span>👤 Profile</span>
+</footer>
+<script>
+const video=document.getElementById('video');
+function chooseVideo(){document.getElementById('file').click()}
+function loadVideo(e){
+const f=e.target.files[0];
+if(!f)return;
+video.src=URL.createObjectURL(f);
+video.hidden=false;
+document.getElementById('welcome').hidden=true;
+document.getElementById('status').textContent='បានបញ្ចូលវីដេអូ៖ '+f.name;
+}
+function updateSub(){
+document.getElementById('sub').textContent=document.getElementById('subtitle').value;
+}
+function updateColor(){
+document.getElementById('sub').style.color=document.getElementById('color').value;
+}
+function blurMode(){
+document.getElementById('status').textContent='មុខងារ Blur នឹងភ្ជាប់ពេលក្រោយ។';
+}
+function textMode(){document.getElementById('subtitle').focus()}
+function subMode(){
+document.getElementById('status').textContent='សូមបញ្ចូល Subtitle ខ្មែរនៅប្រអប់ខាងលើ។';
+}
+function mediaMode(){chooseVideo()}
+function saveMode(){
+document.getElementById('status').textContent='កំណែ Preview៖ មុខងារនាំចេញ MP4 នឹងបន្ថែមពេលក្រោយ។';
+}
+</script>
+</body>
+</html>
+
